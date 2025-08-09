@@ -24,7 +24,9 @@ include 'header.php';
                             <th>Invoice Number</th>
                             <th>Customer Name</th>
                             <th>Invoice Date</th>
-                            <th>Amount</th>
+                            <th>Minutes</th>
+                            <th>Amount (Hours)</th>
+                            <th>Total</th>
                             <?php if (isAdmin()): ?>
                                 <th>Actions</th>
                             <?php endif; ?>
@@ -39,14 +41,18 @@ include 'header.php';
                             'customerName',
                             'invoiceNumber',
                             'invoiceDate',
-                            'amount'
+                            'qty',
+                            'amount',
+                            'total'
                         ]);
                         foreach ($invoices as $invoice) {
                             echo "<tr>
                                 <td>{$invoice['invoiceNumber']}</td>
                                 <td>{$invoice['customerName']}</td>
                                 <td>{$invoice['invoiceDate']}</td>
-                                <td>{$invoice['amount']}</td>";
+                                <td>{$invoice['qty']}</td>
+                                <td>{$invoice['amount']}</td>
+                                <td>{$invoice['total']}</td>";
                             if (isAdmin()) {
                                 echo "<td>
                                     <a href='editInvoice.php?id={$invoice['id']}' class='btn btn-warning btn-sm'>Edit</a>

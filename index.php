@@ -3,8 +3,8 @@ include 'auth.php';
 include 'header.php';
 
 // Fetch invoice and receipt data for the last 30 days
-$invoiceData = $database->query("SELECT DATE(invoiceDate) as date, SUM(amount) as total FROM invoice WHERE invoiceDate >= DATE_SUB(CURDATE(), INTERVAL 30 DAY) GROUP BY DATE(invoiceDate)")->fetchAll();
-$receiptData = $database->query("SELECT DATE(receiptDate) as date, SUM(amount) as total FROM receipt WHERE receiptDate >= DATE_SUB(CURDATE(), INTERVAL 30 DAY) GROUP BY DATE(receiptDate)")->fetchAll();
+$invoiceData = $database->query("SELECT date(invoiceDate) as date, SUM(total) as total FROM invoice WHERE date(invoiceDate) >= date('now', '-30 days') GROUP BY date(invoiceDate)")->fetchAll();
+$receiptData = $database->query("SELECT date(receiptDate) as date, SUM(amount) as total FROM receipt WHERE date(receiptDate) >= date('now', '-30 days') GROUP BY date(receiptDate)")->fetchAll();
 
 // Prepare data for the chart
 $dates = [];

@@ -1,5 +1,5 @@
 <?php
-
+// localhost:8000/ase243ert567/dbAlter.php?chkval=MK27ksfiklwVnHuzi0rDYEm2TzcFaJUJ
 if ($_GET['chkval'] != "MK27ksfiklwVnHuzi0rDYEm2TzcFaJUJ") {
     die("You are not authorized to view this page.");
 }
@@ -46,7 +46,9 @@ $database->query("CREATE TABLE IF NOT EXISTS invoice (
     customerName TEXT NOT NULL,
     invoiceNumber TEXT NOT NULL,
     invoiceDate TEXT NOT NULL,
+    qty REAL NOT NULL,
     amount REAL NOT NULL,
+    total REAL NOT NULL,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (customer_id) REFERENCES customer(id)

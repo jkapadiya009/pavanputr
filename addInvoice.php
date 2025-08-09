@@ -35,8 +35,16 @@ include 'header.php';
             <input type="date" class="form-control" id="invoiceDate" name="invoiceDate" required>
         </div>
         <div class="form-group">
-            <label for="amount">Amount</label>
+            <label for="quantity">Quantity In Minutes</label>
+            <input type="number" class="form-control" id="quantity" name="quantity" min="1" value="60" required>
+        </div>
+        <div class="form-group">
+            <label for="amount">Amount In Hours</label>
             <input type="number" class="form-control" id="amount" name="amount" required>
+        </div>
+        <div class="form-group">
+            <label for="total">Total</label>
+            <input type="number" class="form-control" id="total" name="total" readonly>
         </div>
         <button type="submit" class="btn btn-primary">Add Invoice</button>
     </form>
@@ -57,6 +65,15 @@ include 'header.php';
         // Set the invoice date to today's date by default
         var today = new Date().toISOString().split('T')[0];
         $('#invoiceDate').val(today);
+
+        // Calculate total when quantity or amount changes
+        function calculateTotal() {
+            var qty = parseFloat($('#quantity').val()) || 0;
+            var amt = parseFloat($('#amount').val()) / 60 || 0;
+            $('#total').val((qty * amt).toFixed(2));
+        }
+        $('#quantity, #amount').on('input', calculateTotal);
+        calculateTotal();
     });
 </script>
 

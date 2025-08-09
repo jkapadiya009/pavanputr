@@ -7,7 +7,7 @@ use Medoo\Medoo;
 $customer_id = $_GET['id'];
 $customer = $database->get('customer', '*', ['id' => $customer_id]);
 
-$invoices = $database->query('SELECT id, invoiceNumber as `number`, invoiceDate as `date`, amount AS credit, 0 as debit FROM invoice WHERE customer_id = :customer_id', ['customer_id' => $customer_id])->fetchAll();
+$invoices = $database->query('SELECT id, invoiceNumber as `number`, invoiceDate as `date`, total AS credit, 0 as debit FROM invoice WHERE customer_id = :customer_id', ['customer_id' => $customer_id])->fetchAll();
 
 $receipts = $database->query('SELECT id, receiptNumber as `number`, receiptDate as `date`, amount AS debit, 0 as credit FROM receipt WHERE customer_id = :customer_id', ['customer_id' => $customer_id])->fetchAll();
 

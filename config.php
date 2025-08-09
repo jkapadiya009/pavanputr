@@ -1,6 +1,6 @@
 <?php
 return [
     'database_type' => 'sqlite',
-    'database' => 'pavanputr',
+    'database' => __DIR__ . '/pavanputr',
 ];
 ?>
