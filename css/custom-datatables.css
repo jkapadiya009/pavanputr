@@ -1,0 +1,13 @@
+.dataTables_wrapper .dataTables_length,
+.dataTables_wrapper .dataTables_filter,
+.dataTables_wrapper .dt-buttons {
+  margin-bottom: 10px;
+}
+
+.dataTables_wrapper .dataTables_length {
+  margin-right: 20px;
+}
+
+.dataTables_wrapper .dt-buttons {
+  margin-left: 20px;
+}
